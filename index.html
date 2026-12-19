@@ -31,7 +31,13 @@ nav ul{display:flex;gap:clamp(16px,3vw,32px);list-style:none;margin:0;padding:0}
 nav ul a{color:var(--mute);transition:color .2s;padding:10px 0;display:inline-block}
 nav ul a:hover,nav ul a.on{color:var(--fg)}
 .hero{min-height:calc(100svh - 56px);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(40px,7vw,88px)}
-h1{margin:0 0 clamp(28px,4vw,48px);font-weight:900;font-size:clamp(3.6rem,15vw,14rem);line-height:.82;letter-spacing:-.07em;text-transform:uppercase;margin-left:-.04em}
+
+/* FIX: headline was clamped to 14rem, but "SOFTWARE." needs ~5.3em of width.
+   With a 1200px wrap (1088px content) that means 14rem (224px) -> ~1190px,
+   so it overflowed and got clipped by the span's overflow:hidden.
+   New max 11.5rem (184px) -> ~975px, leaving ~110px of slack. */
+h1{margin:0 0 clamp(28px,4vw,48px);font-weight:900;font-size:clamp(3.4rem,14vw,11.5rem);line-height:.82;letter-spacing:-.07em;text-transform:uppercase;margin-left:-.04em;max-width:100%}
+
 h1 span{display:block;overflow:hidden;padding-bottom:.06em}
 h1 i{display:block;font-style:normal;transform:translateY(110%);animation:up 1.1s var(--ease) forwards}
 h1 span:nth-child(2) i{animation-delay:.1s}
